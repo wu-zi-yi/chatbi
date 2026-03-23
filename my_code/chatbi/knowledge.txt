@@ -1,0 +1,10 @@
+表说明：
+MES_SULFU_CHECK_INFO 是硫化验证信息表
+
+字段说明：
+SULFU_TIME 表示硫化时间
+MOLDING_BAR_CODE 表示成型条码
+
+业务规则：
+统计成型条码数量就是 count(MOLDING_BAR_CODE)
+按天统计需要使用 DATE(SULFU_TIME)

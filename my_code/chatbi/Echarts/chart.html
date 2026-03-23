@@ -1,0 +1,16 @@
+
+    <html>
+    <head>
+        <meta charset="utf-8">
+        <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+    </head>
+    <body>
+        <div id="main" style="width:1000px;height:600px;"></div>
+        <script>
+            var chart = echarts.init(document.getElementById('main'));
+            var option = {"tooltip": {"trigger": "axis"}, "legend": {"data": ["molding_barcode_count"]}, "xAxis": {"type": "category", "data": ["2025-06-11", "2025-06-12", "2025-06-13", "2025-06-14", "2025-06-15", "2025-06-16", "2025-06-17", "2025-06-18", "2025-06-19", "2025-06-20", "2025-06-21", "2025-06-22"]}, "yAxis": {"type": "value"}, "series": [{"name": "molding_barcode_count", "type": "line", "data": [25, 126, 122, 134, 97, 137, 99, 78, 66, 51, 61, 4]}], "grid": {"left": "3%", "right": "4%", "bottom": "3%", "containLabel": true}};
+            chart.setOption(option);
+        </script>
+    </body>
+    </html>
+    

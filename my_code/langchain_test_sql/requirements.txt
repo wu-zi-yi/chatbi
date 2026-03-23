@@ -1,0 +1,4 @@
+flask
+pymysql
+langchain
+langchain-openai

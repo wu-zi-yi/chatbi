@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "question": "统计成型硫化最终结果表每天成型条码数量，按生产时间",
+    "expected_sql": "SELECT DATE(PRODUCE_TIME) AS stat_date, COUNT(SulfuBarCode) AS count FROM dwd_qq_final_result GROUP BY DATE(PRODUCE_TIME)",
+    "expected_tables": ["dwd_qq_final_result"],
+    "expected_fields": ["PRODUCE_TIME"]
+  },
+  {
+    "id": 2,
+    "question": "查询硫化信息表本月总硫化数量",
+    "expected_sql": "SELECT COUNT(SulfuBarCode) AS total FROM mes_produce_info WHERE DATE_FORMAT(SulfuTime, '%Y-%m') = DATE_FORMAT(NOW(), '%Y-%m')",
+    "expected_tables": ["mes_produce_info"],
+    "expected_fields": ["SULFUTIME"]
+  },
+  {
+    "id": 3,
+    "question": "退赔分布按年月，时间用调换时间",
+    "expected_sql": "SELECT DATE_FORMAT(ChangeDate, '%Y-%m') AS YM,COUNT(Barcode) AS total FROM dws_qq_Vul_Sale_Ref GROUP BY DATE_FORMAT(ChangeDate,'%Y-%m')",
+    "expected_tables": ["dws_qq_Vul_Sale_Ref"],
+    "expected_fields": ["CHANGEDATE"]
+  },
+  {
+    "id": 4,
+    "question": "销售分布按年月，时间用销售时间",
+    "expected_sql": "SELECT DATE_FORMAT(SaleDate, '%Y-%m') AS YM,COUNT(Barcode) AS total FROM dws_qq_Vul_Sale_Ref GROUP BY DATE_FORMAT(SaleDate,'%Y-%m')",
+    "expected_tables": ["dws_qq_Vul_Sale_Ref"],
+    "expected_fields": ["SALEDATE"]
+  },
+  {
+    "id": 5,
+    "question": "病疵种类数量分布",
+    "expected_sql": "SELECT FaultName AS FaultName,COUNT(1) AS total FROM dws_qq_Vul_Sale_Ref GROUP BY FaultName",
+    "expected_tables": ["dws_qq_Vul_Sale_Ref"],
+    "expected_fields": ["FAULTNAME"]
+  }
+]
